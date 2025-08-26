@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dress Up the Cat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top title bar -->
+  <header class="topbar">
+    <h1 class="game-title">dress up cat!</h1>
+  </header>
+
+  <!-- Wardrobe palette -->
+  <div id="wardrobe" aria-label="Wardrobe">
+    <!-- Hair -->
+    <div class="swatch hair" data-part="hair" data-style="hairfront1" title="Hair 1"></div>
+    <div class="swatch hair" data-part="hair" data-style="hairfront2" title="Hair 2"></div>
+    <div class="swatch hair" data-part="hair" data-style="hairfront3" title="Hair 3"></div>
+    <!-- Dresses -->
+    <div class="swatch dress" data-part="dress" data-style="dress1" title="Dress 1"></div>
+    <div class="swatch dress" data-part="dress" data-style="dress2" title="Dress 2"></div>
+    <div class="swatch dress" data-part="dress" data-style="dress3" title="Dress 3"></div>
+    <!-- Shoes -->
+    <div class="swatch shoe" data-part="shoe" data-style="shoe1" title="Shoe 1"></div>
+    <div class="swatch shoe" data-part="shoe" data-style="shoe2" title="Shoe 2"></div>
+    <div class="swatch shoe" data-part="shoe" data-style="shoe3" title="Shoe 3"></div>
+  </div>
+
+  <!-- Game board -->
+  <main class="stage">
+    <div id="container" aria-label="Game Board">
+      <div id="background"></div>
+      <div id="hairback"></div>
+      <div id="man"></div>
+      <div id="shoes"></div>
+      <div id="clothes"></div>
+      <div id="hairfront"></div>
+    </div>
+  </main>
+
+  <script src="code.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,139 @@
+/* --- Base / Reset (trimmed) --- */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+  color: #111;
+  min-height: 100vh;
+}
+
+/* --- Title bar --- */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 72px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; /* gradient shows through */
+  z-index: 3000;
+  pointer-events: none; /* keep drags smooth */
+}
+.game-title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 4px 12px rgba(0,0,0,.35);
+  letter-spacing: 1px;
+}
+
+/* --- Wardrobe strip --- */
+#wardrobe {
+  position: sticky;
+  top: 72px;                 /* sits just below the title bar */
+  z-index: 2500;
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+/* Draggable swatches */
+.swatch {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.18);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: grab;
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+.swatch:active { cursor: grabbing; transform: scale(0.96); }
+.swatch:hover  { transform: translateY(-2px); }
+
+/* Swatch thumbnails (use your existing assets) */
+.swatch.hair[data-style="hairfront1"] { background-image: url("hair1.png"); }
+.swatch.hair[data-style="hairfront2"] { background-image: url("hair2.png"); }
+.swatch.hair[data-style="hairfront3"] { background-image: url("hair3.png"); }
+
+.swatch.dress[data-style="dress1"] { background-image: url("dress1.png"); }
+.swatch.dress[data-style="dress2"] { background-image: url("dress2.png"); }
+.swatch.dress[data-style="dress3"] { background-image: url("dress3.png"); }
+
+.swatch.shoe[data-style="shoe1"] { background-image: url("shoe1.png"); }
+.swatch.shoe[data-style="shoe2"] { background-image: url("shoe2.png"); }
+.swatch.shoe[data-style="shoe3"] { background-image: url("shoe3.png"); }
+
+/* --- Page layout for board --- */
+.stage {
+  padding-top: 72px;   /* room for title bar */
+}
+
+/* Game container (fixed size) */
+#container {
+  position: relative;
+  width: 900px;
+  height: 700px;
+  margin: 24px auto 48px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.22);
+  overflow: hidden;
+}
+
+/* Layers fill the container and scale nicely */
+#background, #hairback, #man, #shoes, #clothes, #hairfront {
+  position: absolute;
+  inset: 0;                 /* top:0; right:0; bottom:0; left:0 */
+  background-size: contain; /* keep aspect, no cropping */
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: background-image .25s ease-in-out;
+}
+
+/* Optional scene background (add your image here if you have one) */
+/* #background { background-image: url("background_image.png"); } */
+
+/* Layer stacking order */
+#background { z-index: 0; }
+#hairback   { z-index: 1; }
+#man        { z-index: 2; }
+#clothes    { z-index: 3; }
+#hairfront  { z-index: 4; }
+#shoes      { z-index: 5; }
+
+/* Default body */
+#man { background-image: url("body.png"); }
+
+/* Wearable classes (applied by JS) */
+.dress1 { background-image: url("dress1.png"); }
+.dress2 { background-image: url("dress2.png"); }
+.dress3 { background-image: url("dress3.png"); }
+
+.shoe1  { background-image: url("shoe1.png"); }
+.shoe2  { background-image: url("shoe2.png"); }
+.shoe3  { background-image: url("shoe3.png"); }
+
+.hairfront1 { background-image: url("hair1.png"); }
+.hairfront2 { background-image: url("hair2.png"); }
+.hairfront3 { background-image: url("hair3.png"); }
+.hairback   { background-image: url("hairback1.png"); }
+
+/* Nice pop-in effect on change */
+.dress1, .dress2, .dress3,
+.shoe1, .shoe2, .shoe3,
+.hairfront1, .hairfront2, .hairfront3 {
+  animation: fadeIn .35s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(.98); }
+  to   { opacity: 1; transform: scale(1); }
+}
